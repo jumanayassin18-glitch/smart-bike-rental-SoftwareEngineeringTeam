@@ -18,6 +18,7 @@ traceability: entities to user stories
 Entity	Justified by user stories
 
 |users	              | US-02                        | US-09     | AI-US-001                    | AI-US-006 |
+
 |companies            | US-11                        | US-12     | AI-US-006                    |
 
 |bikes                | US-02                        | US-04     | US-11                        | AI-US-002 | AI-US-011 | AI-US-014 |

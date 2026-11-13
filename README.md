@@ -14,13 +14,17 @@ Daniel karim 19001710
 Erd Diagram
 https://drive.google.com/file/d/1Kz3gkFgu-jYXVpVNfctxz1kfPN9dM-yP/view?usp=drivesdk
 traceability: entities to user stories
+
 Entity	Justified by user stories
+
 |users	              | US-02                        | US-09     | AI-US-001                    | AI-US-006 |
 
 |companies            | US-11                        | US-12     | AI-US-006                    |
 
 |bikes                | US-02                        | US-04     | US-11                        | AI-US-002 | AI-US-011 | AI-US-014 |
+
 |rentals	            | US-02                        | US-07     | AI-US-003                    | AI-US-008 |
+
 |stations	            | US-01                        | US-04     | AI-US-014                    |
 |service_areas        | US-06                        | US-15     | Accepted Requirement 09      |
 |routes               | US-05                        | US-06     | US-13                        |

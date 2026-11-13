@@ -13,6 +13,7 @@ Daniel karim 19001710
 
 Erd Diagram:
 https://drive.google.com/file/d/1Kz3gkFgu-jYXVpVNfctxz1kfPN9dM-yP/view?usp=drivesdk
+
 traceability: entities to user stories
 Entity	Justified by user stories
 

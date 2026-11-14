@@ -4,15 +4,15 @@ Smart Bike Rental App — GIU Software Engineering
 | Name | ID | Role in Team |
 |---|---|---|
 | Jumana Amr | 19004037 | Team Leader |
-| Ahmed Jabri | 19002520 | |
-| Youssef Sameh | 19002611 | |
-| Reuben Albar | 19001189 | |
-| Taleen Mohammed | 19001736 | |
-| Ismail Mohammed | 19008182 | |
-| Karim Ramy | 22009454 | |
-| Selim Elshenawy | 19003225 | |
-| Youssef Mohsen | 19005082 | |
-| Daniel Karim | 19001710 | |
+| Ahmed Jabri | 19002520 | Member |
+| Youssef Sameh | 19002611 | Member |
+| Reuben Albar | 19001189 | Member|
+| Taleen Mohammed | 19001736 | Member|
+| Ismail Mohammed | 19008182 | Member |
+| Karim Ramy | 22009454 |Member |
+| Selim Elshenawy | 19003225 | Member|
+| Youssef Mohsen | 19005082 |Member |
+| Daniel Karim | 19001710 | Member |
 ## ERD
 Editable Diagram: [erd.drawio](https://drive.google.com/file/d/1Lv4quk_vyXq33r7es0Knp_Xy6yGxIoz5/view?usp=sharing)
 [ERD](https://drive.google.com/file/d/1Kz3gkFgu-jYXVpVNfctxz1kfPN9dM-yP/view?usp=drivesdk)

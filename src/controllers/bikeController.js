@@ -150,12 +150,124 @@ const updateBikeStatus = async (req, res) => {
         });
     }
 };
+const getBikeLockStatus = async (req, res) => {
+    try {
+        const { id } = req.params;
 
+        const result = await pool.query(
+            'SELECT bike_id, status, lock_state FROM bikes WHERE bike_id = $1',
+            [id]
+        );
+
+        if (result.rows.length === 0) {
+            return res.status(404).json({
+                message: 'Bike not found.'
+            });
+        }
+
+        const bike = result.rows[0];
+        const command = bike.lock_state === 'UNLOCKED' ? 'unlock' : 'lock';
+
+        return res.status(200).json({
+            bike_id: bike.bike_id,
+            status: bike.status,
+            lock_state: bike.lock_state,
+            command
+        });
+    } catch (error) {
+        console.error('Error retrieving lock status:', error.message);
+
+        return res.status(500).json({
+            message: 'Server error while retrieving lock status.'
+        });
+    }
+};
+
+const reportBikeLocation = async (req, res) => {
+    try {
+        const { id } = req.params;
+        const { lat, lng } = req.body;
+
+        const latNum = Number(lat);
+        const lngNum = Number(lng);
+
+        if (
+            lat === undefined ||
+            lng === undefined ||
+            Number.isNaN(latNum) ||
+            Number.isNaN(lngNum) ||
+            latNum < -90 || latNum > 90 ||
+            lngNum < -180 || lngNum > 180
+        ) {
+            return res.status(400).json({
+                message: 'Valid lat (-90 to 90) and lng (-180 to 180) are required.'
+            });
+        }
+
+        const result = await pool.query(
+            `UPDATE bikes
+             SET lat = $2, lng = $3, location_updated_at = NOW()
+             WHERE bike_id = $1
+             RETURNING bike_id, lat::float AS lat, lng::float AS lng, location_updated_at`,
+            [id, latNum, lngNum]
+        );
+
+        if (result.rows.length === 0) {
+            return res.status(404).json({
+                message: 'Bike not found.'
+            });
+        }
+
+        return res.status(200).json({
+            message: 'Bike location updated successfully.',
+            location: result.rows[0]
+        });
+    } catch (error) {
+        console.error('Error updating bike location:', error.message);
+
+        return res.status(500).json({
+            message: 'Server error while updating bike location.'
+        });
+    }
+};
+
+const getBikeLocation = async (req, res) => {
+    try {
+        const { id } = req.params;
+
+        const result = await pool.query(
+            `SELECT bike_id, status, lock_state, lat::float AS lat, lng::float AS lng, location_updated_at
+             FROM bikes
+             WHERE bike_id = $1`,
+            [id]
+        );
+
+        if (result.rows.length === 0) {
+            return res.status(404).json({
+                message: 'Bike not found.'
+            });
+        }
+
+        return res.status(200).json({
+            message: 'Bike location retrieved successfully.',
+            location: result.rows[0]
+        });
+    } catch (error) {
+        console.error('Error retrieving bike location:', error.message);
+
+        return res.status(500).json({
+            message: 'Server error while retrieving bike location.'
+        });
+    }
+};
 module.exports = {
     getAllBikes,
     getBikeById,
     createBike,
-    updateBikeStatus
+    updateBikeStatus,
+    getBikeLockStatus,
+    reportBikeLocation,
+    getBikeLocation
 };
 
 

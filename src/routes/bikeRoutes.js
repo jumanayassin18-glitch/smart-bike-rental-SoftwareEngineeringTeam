@@ -8,12 +8,16 @@ const {
     getAllBikes,
     getBikeById,
     createBike,
-    updateBikeStatus
+    updateBikeStatus,
+    getBikeLockStatus,
+    reportBikeLocation,
+    getBikeLocation
 } = require('../controllers/bikeController');
 const { createBikeQR } = require('../controllers/qrController');
 
 const authenticateToken = require('../middleware/authMiddleware');
 const authorizeAdmin = require('../middleware/adminMiddleware');
+const deviceAuth = require('../middleware/deviceAuth');
 const { unlockBike } = require('../controllers/rentalController');
 
 // Get all bikes
@@ -45,6 +49,14 @@ router.post('/:id/unlock', authenticateToken, (req, res, next) => {
 }, unlockBike);
 // Update a bike's status (admins only)
 router.patch('/:id/status', authenticateToken, authorizeAdmin, updateBikeStatus);
+// Smart lock status (bike device only)
+router.get('/:id/lock-status', deviceAuth, getBikeLockStatus);
+
+// Bike sends GPS coordinates (bike device only)
+router.post('/:id/location', deviceAuth, reportBikeLocation);
+
+// App reads bike GPS coordinates (authenticated users)
+router.get('/:id/location', authenticateToken, getBikeLocation);
 // Get a bike by ID
 router.get('/:id', getBikeById);
 

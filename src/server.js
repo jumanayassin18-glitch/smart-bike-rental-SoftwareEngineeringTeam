@@ -7,6 +7,10 @@ const pool = require('./config/db');
 const authRoutes = require('./routes/authRoutes');
 const bikeRoutes = require('./routes/bikeRoutes');
 const stationRoutes = require('./routes/stationRoutes');
+const userRoutes = require('./routes/userRoutes');
+const rentalRoutes = require('./routes/rentalRoutes');
+const reportRoutes = require('./routes/reportRoutes');
+const adminRoutes = require('./routes/adminRoutes');
 console.log('Bike routes loaded:', bikeRoutes.stack.map(route => ({
     path: route.route.path,
     methods: Object.keys(route.route.methods)
@@ -18,6 +22,10 @@ app.use(express.json());
 app.use('/api/auth', authRoutes);
 app.use('/api/bikes', bikeRoutes);
 app.use('/api/stations', stationRoutes);
+app.use('/api/users', userRoutes);
+app.use('/api/rentals', rentalRoutes);
+app.use('/api/reports', reportRoutes);
+app.use('/api/admin', adminRoutes);
 app.get('/', (req, res) => {
     res.json({
         message: 'Smart Bike Rental API is running!'

@@ -1,0 +1,78 @@
+
+.ride-flow {
+  max-width: 600px;
+  margin: 32px auto;
+  padding: 28px;
+  background: #ffffff;
+  color: #172033;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+.ride-flow h1 {
+  margin-bottom: 16px;
+  font-size: 28px;
+}
+
+.ride-flow form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.ride-flow label {
+  font-weight: 600;
+}
+
+.ride-flow input,
+.ride-flow select {
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 16px;
+  background: white;
+  color: #172033;
+}
+
+.ride-flow button {
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  background: #15803d;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ride-flow button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ride-flow a {
+  display: block;
+  margin-top: 12px;
+  color: #15803d;
+}
+
+.ride-timer {
+  font-size: 42px;
+  font-weight: 700;
+  text-align: center;
+  padding: 24px;
+  margin: 20px 0;
+  background: #f0fdf4;
+  color: #15803d;
+  border-radius: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ride-error {
+  color: #b91c1c;
+  padding: 12px;
+  background: #fef2f2;
+  border-radius: 8px;
+}

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import './Navbar.css';
@@ -82,6 +82,9 @@ export default function Navbar() {
               <NavLink to="/bikes" className={navClass} onClick={closeMenu}>
                 Bikes
               </NavLink>
+              <NavLink to="/ride" className={navClass} onClick={closeMenu}>
+                Active Ride
+              </NavLink>
               <NavLink to="/history" className={navClass} onClick={closeMenu}>
                 History
               </NavLink>
@@ -106,3 +109,4 @@ export default function Navbar() {
     </header>
   );
 }
+

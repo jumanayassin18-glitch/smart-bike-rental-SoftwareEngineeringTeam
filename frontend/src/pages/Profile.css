@@ -1,0 +1,138 @@
+
+.profile-page {
+  min-height: 100vh;
+  padding: 40px 6%;
+  background: var(--surface, #F7F5F0);
+  color: var(--ink, #111111);
+}
+
+.profile-header {
+  margin-bottom: 30px;
+}
+
+.profile-eyebrow {
+  color: var(--gold, #B8812A);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.profile-header h1 {
+  margin: 8px 0;
+  font-size: 36px;
+}
+
+.profile-header p {
+  color: #777;
+}
+
+.profile-form {
+  max-width: 650px;
+  padding: 30px;
+  background: white;
+  border: 1px solid #eee;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+}
+
+.profile-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.profile-field label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.profile-field input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 15px;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.profile-field input:focus {
+  border-color: var(--gold, #B8812A);
+}
+
+.profile-field input:disabled {
+  background: #f3f3f3;
+  color: #777;
+  cursor: not-allowed;
+}
+
+.profile-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 15px 0;
+  border-top: 1px solid #eee;
+}
+
+.profile-info span {
+  color: #777;
+  font-size: 14px;
+}
+
+.profile-info strong {
+  font-size: 14px;
+}
+
+.profile-form button {
+  width: 100%;
+  margin-top: 22px;
+  padding: 14px;
+  background: var(--gold, #B8812A);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.profile-form button:hover {
+  background: #9d6c20;
+}
+
+.profile-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.profile-message {
+  padding: 50px 20px;
+  text-align: center;
+  color: #777;
+}
+
+.profile-error {
+  color: var(--red, #C8282B);
+  font-size: 14px;
+}
+
+.profile-success {
+  color: #27834a;
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  .profile-page {
+    padding: 28px 5%;
+  }
+
+  .profile-header h1 {
+    font-size: 29px;
+  }
+
+  .profile-form {
+    padding: 22px;
+  }
+}

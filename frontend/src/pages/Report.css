@@ -1,0 +1,117 @@
+
+.report-page {
+  min-height: 100vh;
+  padding: 40px 6%;
+  background: var(--surface, #F7F5F0);
+  color: var(--ink, #111111);
+}
+
+.report-header {
+  margin-bottom: 30px;
+}
+
+.report-eyebrow {
+  color: var(--gold, #B8812A);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.report-header h1 {
+  margin: 8px 0;
+  font-size: 36px;
+}
+
+.report-header p {
+  color: #777;
+  line-height: 1.6;
+}
+
+.report-form {
+  max-width: 650px;
+  padding: 30px;
+  background: white;
+  border: 1px solid #eee;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+}
+
+.report-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 24px;
+}
+
+.report-field label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.report-field input,
+.report-field textarea {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 15px;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.report-field textarea {
+  resize: vertical;
+  min-height: 130px;
+}
+
+.report-field input:focus,
+.report-field textarea:focus {
+  border-color: var(--gold, #B8812A);
+}
+
+.report-form button {
+  width: 100%;
+  padding: 14px;
+  background: var(--red, #C8282B);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.report-form button:hover {
+  background: #a91f22;
+}
+
+.report-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.report-error {
+  color: var(--red, #C8282B);
+  font-size: 14px;
+}
+
+.report-success {
+  color: #27834a;
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  .report-page {
+    padding: 28px 5%;
+  }
+
+  .report-header h1 {
+    font-size: 29px;
+  }
+
+  .report-form {
+    padding: 22px;
+  }
+}

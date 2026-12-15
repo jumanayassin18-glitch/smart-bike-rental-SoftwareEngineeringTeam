@@ -17,4 +17,3 @@ router.get('/', authenticateToken, getStations);
 router.post('/', authenticateToken, authorizeAdmin, addStation);
 
 module.exports = router;
-

@@ -1,4 +1,5 @@
 
+
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../api/client';
@@ -47,36 +48,83 @@ export default function Ride() {
   useEffect(() => {
     if (!rental) return;
 
+    const startTime = new Date(rental.start_time).getTime();
+
+    if (!rental.start_time || !Number.isFinite(startTime)) {
+      setSeconds(0);
+      return;
+    }
+
     function updateTimer() {
       setSeconds(
         Math.max(
           0,
-          Math.floor(
-            (Date.now() - new Date(rental.start_time).getTime()) / 1000
-          )
+          Math.floor((Date.now() - startTime) / 1000)
         )
       );
     }
 
     updateTimer();
+
     const timer = setInterval(updateTimer, 1000);
 
     return () => clearInterval(timer);
   }, [rental]);
 
+  function getStationName(id) {
+    const station = stations.find(
+      (item) => String(item.station_id) === String(id)
+    );
+
+    return station?.name || `Station ${id}`;
+  }
+
   async function handleEndRide(e) {
     e.preventDefault();
+
     if (!rental || ending) return;
 
-    setEnding(true);
     setError('');
+
+    const selectedStation = stations.find(
+      (station) => String(station.station_id) === stationId
+    );
+
+    if (!selectedStation) {
+      setError('Please select a valid return station.');
+      return;
+    }
+
+    const distanceValue = Number(distance);
+
+    if (
+      distance.trim() === '' ||
+      !Number.isFinite(distanceValue) ||
+      distanceValue < 0
+    ) {
+      setError('Please enter a valid distance.');
+      return;
+    }
+
+    if (!navigator.onLine) {
+      setError('You are offline. Reconnect before ending your ride.');
+      return;
+    }
+
+    const confirmed = window.confirm(
+      `End your ride at ${selectedStation.name}?`
+    );
+
+    if (!confirmed) return;
+
+    setEnding(true);
 
     try {
       const response = await api.post(
         `/rentals/${rental.rental_id}/end`,
         {
           end_station_id: Number(stationId),
-          distance_km: Number(distance)
+          distance_km: distanceValue
         }
       );
 
@@ -92,27 +140,61 @@ export default function Ride() {
     }
   }
 
-  const hours = Math.floor(seconds / 3600);
-  const minutes = Math.floor((seconds % 3600) / 60);
-  const remainingSeconds = seconds % 60;
+  function formatDuration(totalSeconds) {
+    const hours = Math.floor(totalSeconds / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const remainingSeconds = totalSeconds % 60;
 
-  const timerText = [hours, minutes, remainingSeconds]
-    .map((value) => String(value).padStart(2, '0'))
-    .join(':');
+    return [hours, minutes, remainingSeconds]
+      .map((value) => String(value).padStart(2, '0'))
+      .join(':');
+  }
 
   if (loading) {
     return <p>Loading your active ride...</p>;
   }
 
   if (completed) {
+    const start = new Date(completed.start_time).getTime();
+    const end = new Date(completed.end_time).getTime();
+
+    const duration =
+      completed.start_time &&
+      completed.end_time &&
+      Number.isFinite(start) &&
+      Number.isFinite(end)
+        ? Math.max(0, Math.floor((end - start) / 1000))
+        : seconds;
+
     return (
       <section className="ride-flow">
         <h1>Ride Completed</h1>
+
         <p>Your rental has ended successfully.</p>
+
         <p>Rental ID: {completed.rental_id}</p>
+
+        <p>Duration: {formatDuration(duration)}</p>
+
+        <p>
+          Return station: {
+            getStationName(completed.end_station_id ?? stationId)
+          }
+        </p>
+
         <p>Distance: {completed.distance_km} km</p>
-        <p>Total cost: {completed.total_cost}</p>
+
+        <p>
+          <strong>
+            Total cost: {completed.total_cost}
+          </strong>
+        </p>
+
         <Link to="/history">View rental history</Link>
+
+        <p>
+          <Link to="/bikes">Find another bike</Link>
+        </p>
       </section>
     );
   }
@@ -120,8 +202,12 @@ export default function Ride() {
   if (!rental) {
     return (
       <section className="ride-flow">
-        <h1>{error ? 'Unable to load ride' : 'No Active Ride'}</h1>
+        <h1>
+          {error ? 'Unable to load ride' : 'No Active Ride'}
+        </h1>
+
         {error && <p role="alert">{error}</p>}
+
         <Link to="/bikes">Find a bike</Link>
       </section>
     );
@@ -131,23 +217,37 @@ export default function Ride() {
     <section className="ride-flow">
       <h1>Active Ride</h1>
 
-      <div className="ride-timer">{timerText}</div>
+      <div className="ride-timer">
+        {formatDuration(seconds)}
+      </div>
 
       <p>Rental ID: {rental.rental_id}</p>
+
       <p>Bike ID: {rental.bike_id}</p>
-      <p>Start station: {rental.start_station_id}</p>
+
+      <p>
+        Start station: {
+          getStationName(rental.start_station_id)
+        }
+      </p>
+
       <p>Status: {rental.status}</p>
 
       <form onSubmit={handleEndRide}>
-        <label htmlFor="station">Return station</label>
+        <label htmlFor="station">
+          Return station
+        </label>
 
         <select
           id="station"
           value={stationId}
           onChange={(e) => setStationId(e.target.value)}
+          disabled={ending}
           required
         >
-          <option value="">Select a station</option>
+          <option value="">
+            Select a station
+          </option>
 
           {stations.map((station) => (
             <option
@@ -159,7 +259,9 @@ export default function Ride() {
           ))}
         </select>
 
-        <label htmlFor="distance">Distance travelled (km)</label>
+        <label htmlFor="distance">
+          Distance travelled (km)
+        </label>
 
         <input
           id="distance"
@@ -168,15 +270,26 @@ export default function Ride() {
           step="0.01"
           value={distance}
           onChange={(e) => setDistance(e.target.value)}
+          disabled={ending}
           required
         />
 
-        {error && <p role="alert" className="ride-error">{error}</p>}
+        {error && (
+          <p role="alert" className="ride-error">
+            {error}
+          </p>
+        )}
 
-        <button disabled={ending || !stationId}>
-          {ending ? 'Ending ride...' : 'End Ride and Lock Bike'}
+        <button
+          type="submit"
+          disabled={ending || !stationId}
+        >
+          {ending
+            ? 'Ending ride...'
+            : 'End Ride and Lock Bike'}
         </button>
       </form>
     </section>
   );
 }
+

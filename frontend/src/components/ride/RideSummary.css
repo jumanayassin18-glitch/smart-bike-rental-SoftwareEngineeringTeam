@@ -1,0 +1,6 @@
+.daniel-summary { display: grid; gap: 18px; }
+.daniel-summary-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.daniel-summary-grid > div { display: grid; gap: 5px; padding: 15px; background: var(--color-surface, #F7F5F0); border-radius: var(--radius-md, 10px); }
+.daniel-summary-grid span { font-size: .85rem; color: var(--color-ink-muted, #555); }
+.daniel-summary-grid strong { overflow-wrap: anywhere; }
+.daniel-summary-hint { margin: 0; color: var(--color-ink-muted, #555); font-size: .88rem; }

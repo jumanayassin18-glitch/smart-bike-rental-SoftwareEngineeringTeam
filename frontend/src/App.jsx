@@ -1,3 +1,12 @@
+﻿import InstallButton from './components/InstallButton';
+import OfflineBanner from './components/OfflineBanner';
+import Unlock from './pages/Unlock';
+import History from './pages/History';
+import Ride from './pages/Ride';
+import Bikes from './pages/Bikes';
+import Profile from './pages/Profile';
+import Stations from './pages/Stations';
+import Report from './pages/Report';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import ProtectedRoute from './components/ProtectedRoute';
@@ -17,7 +26,7 @@ function TeammatePagePlaceholder({ title, routePath }) {
     <section className="card">
       <h1 className="page-title">{title}</h1>
       <p className="page-subtitle">
-        Placeholder route (<code>{routePath}</code>) — ready for teammate page integration.
+        Placeholder route (<code>{routePath}</code>) â€” ready for teammate page integration.
       </p>
     </section>
   );
@@ -36,7 +45,9 @@ export default function App() {
     <AuthProvider>
       <BrowserRouter>
         <Navbar />
-        {/* Taline can place <OfflineBanner /> and <InstallButton /> right here above <main> */}
+        <OfflineBanner />
+        <InstallButton />
+        
         <main className="app-main">
           <Routes>
             {/* Default landing redirect */}
@@ -51,7 +62,7 @@ export default function App() {
               path="/stations"
               element={
                 <ProtectedRoute>
-                  <TeammatePagePlaceholder title="Stations" routePath="/stations" />
+                  <Stations />
                 </ProtectedRoute>
               }
             />
@@ -59,7 +70,7 @@ export default function App() {
               path="/bikes"
               element={
                 <ProtectedRoute>
-                  <TeammatePagePlaceholder title="Bikes" routePath="/bikes" />
+                  <Bikes />
                 </ProtectedRoute>
               }
             />
@@ -67,7 +78,7 @@ export default function App() {
               path="/unlock/:bikeId"
               element={
                 <ProtectedRoute>
-                  <TeammatePagePlaceholder title="Unlock Bike (QR)" routePath="/unlock/:bikeId" />
+                  <Unlock />
                 </ProtectedRoute>
               }
             />
@@ -75,7 +86,7 @@ export default function App() {
               path="/ride"
               element={
                 <ProtectedRoute>
-                  <TeammatePagePlaceholder title="Active Ride" routePath="/ride" />
+                  <Ride />
                 </ProtectedRoute>
               }
             />
@@ -83,7 +94,7 @@ export default function App() {
               path="/history"
               element={
                 <ProtectedRoute>
-                  <TeammatePagePlaceholder title="Ride History" routePath="/history" />
+                  <History />
                 </ProtectedRoute>
               }
             />
@@ -91,7 +102,7 @@ export default function App() {
               path="/profile"
               element={
                 <ProtectedRoute>
-                  <TeammatePagePlaceholder title="Profile & Stats" routePath="/profile" />
+                  <Profile />
                 </ProtectedRoute>
               }
             />
@@ -99,7 +110,7 @@ export default function App() {
               path="/report"
               element={
                 <ProtectedRoute>
-                  <TeammatePagePlaceholder title="Report Damage" routePath="/report" />
+                  <Report />
                 </ProtectedRoute>
               }
             />
@@ -146,3 +157,5 @@ export default function App() {
     </AuthProvider>
   );
 }
+
+

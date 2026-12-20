@@ -43,7 +43,7 @@ Smart Bike Rental App — GIU Software Engineering
 
 3. **Set up the database:**
    * Create a PostgreSQL database named `smart_bike_rental`.
-   * Run the SQL scripts in `schema/` (and `04_create_qr_codes.sql`) in pgAdmin to create the tables and seed initial data.
+   * Run the SQL scripts in `schema/` (see `schema/README.md` for execution order) in pgAdmin to create the tables and seed initial data.
 
 4. **Start the server:**
    ```bash
@@ -98,7 +98,7 @@ Smart Bike Rental App — GIU Software Engineering
 | `GET` | `/api/reports` | Admin JWT | View all damage reports |
 
 ### Testing with Postman
-1. Import `postman/smart-bike-rental.postman_collection.json` into Postman.
+1. Import `postman/Smart Bike Rental API.postman_collection.json` into Postman.
 2. Start the server locally (`node src/server.js`).
 3. Ensure the collection variables (`baseUrl`, `deviceKey`) match your `.env`.
 4. Run the full collection in Postman's **Collection Runner** (covers positive flows and `400`, `401`, `403`, `409` negative tests).
@@ -137,3 +137,65 @@ Editable Diagram: [erd.drawio](https://drive.google.com/file/d/1Lv4quk_vyXq33r7e
 | service_policies | Accepted Requirement 03 |
 | bike_access_attempts | US-02, AI-US-003, Accepted Requirements 05, 14 |
 | parking_zones | Accepted Requirements 08, 09 |
+---
+
+## Milestone 4 — React Frontend & Progressive Web App (PWA)
+
+### Tech Stack
+* **Frontend:** React 18, Vite 5, React Router, Axios, Leaflet (`react-leaflet`), QR Scanner (`html5-qrcode`)
+* **PWA:** `vite-plugin-pwa` (Workbox service worker, Web App Manifest, offline fallback page)
+
+### Setup & Running Locally
+
+1. **Navigate to the frontend folder and install dependencies:**
+   ```bash
+   cd frontend
+   npm install
+   ```
+
+2. **Configure environment variables:**
+   Copy `frontend/.env.example` to `frontend/.env` and set the backend API URL:
+   ```env
+   VITE_API_URL=http://localhost:3000/api
+   ```
+
+3. **Start the development server:**
+   ```bash
+   npm run dev
+   ```
+   The app runs at `http://localhost:5173`.
+
+4. **Build and preview the PWA locally:**
+   ```bash
+   npm run build
+   npm run preview
+   ```
+
+### Deployment (HTTPS)
+* **Deployed URL:** `<add-deployed-https-url-here>`
+* **SPA Rewrite Rules:** Included for both Vercel (`frontend/vercel.json`) and Netlify (`frontend/public/_redirects`) so all client-side routes resolve to `index.html`.
+* **CORS:** Ensure the deployed frontend origin is allowed in the backend CORS configuration.
+
+### Pages, Routes & User-Story Traceability
+| Page | Route | API Endpoints | Access | User Stories |
+| :--- | :--- | :--- | :--- | :--- |
+| Register | `/register` | `POST /api/auth/register` | Public | `AI-US-001` |
+| Login | `/login` | `POST /api/auth/login` | Public | `US-02`, `AI-US-001` |
+| Stations | `/stations` | `GET /api/stations` | Rider | `US-01`, `US-04` |
+| Bikes | `/bikes` | `GET /api/bikes` | Rider | `US-02`, `US-04`, `AI-US-002` |
+| Unlock (QR) | `/unlock/:bikeId` | `POST /api/bikes/:id/unlock` | Rider | `US-02`, `AI-US-003` |
+| Active Ride & Summary | `/ride` | `GET /api/bikes/:id/location`, `POST /api/rentals/:id/end` | Rider | `US-05`, `US-07`, `AI-US-008` |
+| Ride History | `/history` | `GET /api/rentals/history` | Rider | `US-07` |
+| Profile & Stats | `/profile` | `GET/PATCH /api/users/me`, `GET /api/users/me/stats` | Rider | `US-09`, `AI-US-006` |
+| Report Damage | `/report` | `POST /api/reports` | Rider | `US-14`, `AI-US-011` |
+| Admin: Stations | `/admin/stations` | `GET/POST /api/stations` | Admin | `US-01`, `AI-US-014` |
+| Admin: Bikes | `/admin/bikes` | `POST /api/bikes`, `PATCH /api/bikes/:id/status` | Admin | `US-11`, `AI-US-011` |
+| Admin: Reports | `/admin/reports` | `GET /api/reports` | Admin | `US-14`, `AI-US-011` |
+| Admin: Statistics | `/admin/stats` | `GET /api/admin/stats` | Admin | `US-12` |
+| Offline Fallback | `/offline.html` | None (static) | Public | PWA Offline Support |
+
+### PWA Caching Strategy
+* **Precache:** App shell (`HTML`, `JS`, `CSS`, icons, `offline.html`).
+* **NetworkFirst:** Read-only `GET` API data (`/api/stations`, `/api/bikes`) for offline viewing.
+* **StaleWhileRevalidate:** OpenStreetMap map tiles.
+* **NetworkOnly:** All write operations (`POST`, `PATCH`, `DELETE` — unlock, end ride, reports, admin actions) are never cached.

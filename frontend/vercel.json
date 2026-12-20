@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/((?!api/|icons/|assets/|offline\\.html|manifest\\.webmanifest|sw\\.js|workbox-.*\\.js).*)",
+      "destination": "/index.html"
+    }
+  ]
+}
